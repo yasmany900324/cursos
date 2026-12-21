@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curso de Java</title>
+<meta name="claude:search" content="Curso interactivo de Java en español para aprender y repasar Java profesional: lecciones con ejemplos de código, cuestionarios con explicaciones, ejercicios de encontrar el bug, predecir la salida y completar métodos, y un examen final cronometrado. Cubre POO, Java moderno, colecciones y streams, concurrencia, Spring Boot, JPA, integración, testing, evaluación de código generado por IA e inglés técnico. Guarda el progreso en el navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e8eef1);--muted:light-dark(#4b5560,#9fb0ba);
+--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7fb8d4);--panel:light-dark(#e3ecf0,#182630);
+--line:light-dark(#c9d6dc,#2a3b46);--code:light-dark(#f4f7f9,#0b1418);--ok:light-dark(#1d7a3e,#5fd08a);--bad:light-dark(#b3261e,#ff7b72);
+--okbg:light-dark(#e3f4e8,#12301f);--badbg:light-dark(#fbe4e2,#3a1716)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.1;margin:0}
+a{color:var(--slate)}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;padding:8px 16px}
+button:hover{border-color:var(--slate)}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+button.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+button.primary:hover{filter:brightness(1.08)}
+button.small{min-height:36px;padding:4px 12px;font-size:14px}
+textarea{width:100%;min-height:96px;font:15px/1.5 "JetBrains Mono",ui-monospace,monospace;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--code);color:var(--ink);font-size:16px}
+/* top band */
+.band{background:var(--red);color:#fff}
+.band .in{max-width:1240px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.band a{color:#fff;text-decoration:none;font-weight:700}
+.tab{background:#fff;color:var(--red);font-weight:700;padding:2px 10px;border-radius:4px;font-size:14px}
+.band .grow{flex:1}
+.band .pct{font-weight:600}
+/* layout */
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 80px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px}
+nav.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:24px 0}
+nav.side a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px}
+nav.side a:hover{background:var(--panel)}
+nav.side a.on{background:var(--panel);font-weight:600;box-shadow:inset 3px 0 0 var(--red)}
+nav.side small{color:var(--muted);font-size:13px}
+.bar{grid-column:1/-1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--slate)}
+main{padding:32px 0;min-width:0}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}
+ nav.side{position:static;max-height:none;display:flex;overflow-x:auto;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
+ nav.side a{flex:none;display:block;white-space:nowrap}nav.side .bar,nav.side small{display:none}}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;margin-bottom:40px}
+.hero h1{font-size:clamp(32px,5vw,50px);margin-bottom:14px}
+.hero p{font-size:17px;color:var(--muted);max-width:60ch}
+.ring{background:var(--panel);border-radius:16px;padding:24px;display:grid;gap:14px}
+.ring .big{font:700 56px/1 "Source Serif 4",serif;color:var(--red)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border-radius:12px;padding:18px;border:1px solid transparent}
+.card:hover{border-color:var(--slate)}
+.card h3{font-size:20px;margin:6px 0 8px}
+.card .n{color:var(--red);font-weight:700;font-size:14px}
+.card p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.card .bar{height:6px}
+.note{border-top:2px solid var(--ink);margin-top:40px;padding-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.note h2{font-size:22px;margin-bottom:8px}
+.note p,.note li{color:var(--muted);font-size:15px}
+/* module */
+.mhead{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:24px}
+.mhead h1{font-size:clamp(30px,4.4vw,46px);margin:8px 0 12px}
+.mhead p{color:var(--muted);max-width:70ch;margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.toc a{font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
+section.lesson{margin:40px 0;padding-top:8px}
+section.lesson h2,section.block h2{font-size:28px;margin-bottom:12px}
+.lesson .body{max-width:75ch}
+.lesson .body li{margin:6px 0}
+code{font:0.9em "JetBrains Mono",ui-monospace,monospace;background:var(--code);padding:1px 5px;border-radius:4px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--panel)}
+.codebox{margin:18px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.codebox .ttl{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 6px 6px 14px;background:var(--panel);font-weight:600;font-size:14px}
+.codebox pre{margin:0;padding:14px;background:var(--code);font:14px/1.55 "JetBrains Mono",ui-monospace,monospace;tab-size:4}
+.codebox pre code{background:none;padding:0;font-size:inherit}
+.out{border-top:1px solid var(--line);padding:10px 14px;background:var(--bg)}
+.out b{font-size:13px;color:var(--ok)}
+.out pre{padding:6px 0 0;background:none}
+.badge{font-size:12px;font-weight:600;color:var(--ok);background:var(--okbg);padding:2px 8px;border-radius:999px;white-space:nowrap}
+pre.mini{background:var(--code);padding:12px;border-radius:8px;font:14px/1.5 "JetBrains Mono",monospace}
+.en-list{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.en-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;background:var(--panel);border-radius:10px;padding:10px 12px}
+.en-list .e{font-weight:600}
+.en-list .s{grid-column:2;color:var(--muted);font-size:14px}
+.say{min-height:36px;padding:4px 10px;font-size:13px;grid-row:span 2}
+.en{background:var(--panel);border-left:3px solid var(--slate);padding:12px 14px;border-radius:0 8px 8px 0}
+.done-btn{margin-top:8px}
+.done-btn.on{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+/* quiz */
+section.block{margin:48px 0}
+.q{border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+.q .qt{font-weight:600;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;width:100%;background:var(--bg)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.picked{border-color:var(--slate);box-shadow:inset 0 0 0 2px var(--slate)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.why{margin-top:12px;padding:12px;border-radius:8px;background:var(--panel)}
+.why .tag{font-weight:700}
+.why .tag.ok{color:var(--ok)}.why .tag.no{color:var(--bad)}
+.score{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--panel);border-radius:12px;padding:16px 18px}
+.score .num{font:700 34px/1 "Source Serif 4",serif;color:var(--red)}
+/* exercises */
+.ex{border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
+.ex .kind{font-size:13px;font-weight:700;color:var(--slate)}
+.ex h3{font-size:22px;margin:4px 0 10px}
+.ex .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sol{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.verdict{font-weight:700}
+.self{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.self .on.ok{background:var(--okbg);border-color:var(--ok)}
+.self .on.rev{background:var(--badbg);border-color:var(--bad)}
+/* exam */
+.timer{font:600 18px "JetBrains Mono",monospace}
+.sticky-exam{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.foot{color:var(--muted);font-size:13px;margin-top:40px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* highlight.js tokens */
+.hljs-keyword,.hljs-meta .hljs-keyword,.hljs-literal{color:light-dark(#b0170f,#ff8a80);font-weight:600}
+.hljs-string{color:light-dark(#1d7a3e,#8fd9a8)}
+.hljs-number{color:light-dark(#2e6f8e,#7fb8d4)}
+.hljs-comment{color:light-dark(#6b7780,#7d8f99);font-style:italic}
+.hljs-title,.hljs-title.class_,.hljs-type{color:light-dark(#2e4f8e,#9fc4ff)}
+.hljs-meta{color:light-dark(#8a5a00,#e8c070)}
+.hljs-attr,.hljs-attribute,.hljs-name,.hljs-tag{color:light-dark(#2e6f8e,#7fb8d4)}
+</style>
+<script>window.J = String.raw;</script>
+</head>
+<body>
+<header class="band"><div class="in">
+  <span class="tab">Java</span>
+  <a href="#inicio">Curso de Java</a>
+  <span class="grow"></span>
+  <span class="pct" id="toppct">Cargando…</span>
+</div></header>
+<div class="wrap">
+  <nav class="side" id="side" aria-label="Módulos"></nav>
+  <main id="main"><p>Cargando el curso…</p></main>
+</div>
+<script src="m01-poo.js"></script>
+<script src="m02-moderno.js"></script>
+<script src="m03-colecciones.js"></script>
+<script src="m04-excepciones.js"></script>
+<script src="m05-concurrencia.js"></script>
+<script src="m06-spring.js"></script>
+<script src="m07-jpa.js"></script>
+<script src="m08-integracion.js"></script>
+<script src="m09-testing.js"></script>
+<script src="m10-evaluar-ia.js"></script>
+<script src="m11-ingles.js"></script>
+<script src="examen.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
