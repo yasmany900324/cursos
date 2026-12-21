@@ -10,7 +10,8 @@ COURSE.modules.push({
       id: 'encapsulacion',
       title: 'Encapsulación e invariantes',
       body: `
-<p>Encapsular es <b>esconder el estado</b> de un objeto y exponer solo operaciones que mantengan sus reglas (invariantes). Un campo {{public}} deja que cualquiera ponga un saldo negativo; un método {{withdraw()}} puede impedirlo.</p>
+<p>Encapsular es <b>esconder el estado</b> de un objeto y exponer solo operaciones que mantengan sus reglas (invariantes). Un campo {{public}} deja que cualquier otra clase del programa le ponga un saldo negativo; un método {{withdraw()}} puede impedirlo.</p>
+<p><b>Ojo:</b> encapsular no es seguridad contra gente de afuera, como un usuario o un atacante. Son reglas que el propio código y el compilador hacen cumplir, para protegerte de errores de otras clases, de otros programadores o de vos mismo más adelante. Los datos sensibles se protegen con autenticación, permisos y validaciones en el servidor, no con {{private}}.</p>
 <ul>
 <li>Campos {{private}}, y {{final}} cuando no cambian después del constructor.</li>
 <li>Validar en el constructor y en cada método que cambia estado. Lanzar {{IllegalArgumentException}} si el argumento es inválido, {{IllegalStateException}} si el objeto no está en un estado que permita la operación.</li>
