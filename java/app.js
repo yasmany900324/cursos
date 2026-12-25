@@ -209,19 +209,29 @@ function renderEx(m, x, i) {
 function renderModule(m) {
   const idx = MODS.indexOf(m);
   const p = modProgress(m);
-  const lessons = m.lessons.map(l => {
+  const H = m.groups ? 'h3' : 'h2';
+  const lesson = (l, solo) => { // solo: el bloque ya lleva el título de su única lección
     const k = m.id + '/' + l.id;
     const on = !!state.read[k];
-    return `<section class="lesson" id="l-${m.id}-${l.id}"><h2>${esc(l.title)}</h2><div class="body">${md(l.body)}</div>
+    return `<section class="lesson" id="l-${m.id}-${l.id}">${solo === true ? '' : `<${H} class="lt">${esc(l.title)}</${H}>`}<div class="body">${md(l.body)}</div>
     ${(l.code || []).map(b => codebox({ title: b.title, code: b.code, lang: b.lang || 'java', out: b.out, badge: badgeFor(b) })).join('')}
     ${enList(l.en)}
     <button class="done-btn ${on ? 'on' : ''}" data-act="read" data-k="${k}">${on ? 'Lección leída' : 'Marcar como leída'}</button></section>`;
-  }).join('');
+  };
+  const chip = l => `<a href="#m-${m.id}" data-act="jump" data-to="l-${m.id}-${l.id}">${esc(l.title)}</a>`;
+  // Bloques de lecciones (opcional): una lección que no esté en ningún bloque se muestra al final
+  const groups = (m.groups || []).map(g => ({ ...g, ls: g.lessons.map(id => m.lessons.find(l => l.id === id)).filter(Boolean) }))
+    .map(g => ({ ...g, solo: g.ls.length === 1 && g.ls[0].title === g.title }));
+  const loose = m.lessons.filter(l => !groups.some(g => g.ls.includes(l)));
+  const lessons = groups.map((g, i) => `<div class="group" id="g-${m.id}-${i + 1}"><h2>${esc(g.title)}</h2>${g.intro ? `<p>${md(g.intro)}</p>` : ''}</div>${g.ls.map(l => lesson(l, g.solo)).join('')}`).join('') + loose.map(l => lesson(l)).join('');
+  const jumps = `<a href="#m-${m.id}" data-act="jump" data-to="quiz-${m.id}">Cuestionario</a><a href="#m-${m.id}" data-act="jump" data-to="ex-${m.id}">Ejercicios</a>`;
+  const toc = groups.length
+    ? groups.map(g => `<div class="toc">${g.solo ? '' : `<b>${esc(g.title)}</b>`}${g.ls.map(chip).join('')}</div>`).join('') + `<div class="toc">${loose.map(chip).join('')}${jumps}</div>`
+    : `<div class="toc">${m.lessons.map(l => chip(l)).join('')}${jumps}</div>`;
   const prev = MODS[idx - 1], nxt = MODS[idx + 1];
   return `<div class="mhead"><span class="tab" style="background:var(--red);color:#fff">Módulo ${idx + 1} · ${p.pct}% completo</span>
   <h1>${esc(m.title)}</h1><p>${md(m.intro)}</p>
-  <div class="toc">${m.lessons.map(l => `<a href="#m-${m.id}" data-act="jump" data-to="l-${m.id}-${l.id}">${esc(l.title)}</a>`).join('')}
-  <a href="#m-${m.id}" data-act="jump" data-to="quiz-${m.id}">Cuestionario</a><a href="#m-${m.id}" data-act="jump" data-to="ex-${m.id}">Ejercicios</a></div>
+  ${toc}
   <div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--muted)">Audio en inglés:
     <button class="small ${state.rate >= 0.9 ? 'primary' : ''}" data-act="rate" data-v="0.95">Normal</button>
     <button class="small ${state.rate < 0.9 ? 'primary' : ''}" data-act="rate" data-v="0.75">Lento</button></div>

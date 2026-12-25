@@ -4,13 +4,17 @@ COURSE.modules.push({
   id: 'poo',
   title: 'Programación orientada a objetos',
   short: 'POO',
-  intro: 'La base de todo lo que te van a preguntar: encapsulación, herencia, polimorfismo, interfaces y SOLID. En una entrevista técnica no alcanza con saber la definición: tenés que reconocer el principio en código real y explicar por qué una versión es mejor que otra.',
+  intro: 'En una entrevista te van a pedir los cuatro pilares, y casi todos los recitan de memoria. Acá vas a verlos en código real, para que sepas explicar por qué importan. Y después SOLID, que es cómo se usan bien en el día a día.',
+  // Bloques en que se muestran las lecciones (los ids y el orden de lessons no cambian)
+  groups: [
+    { title: 'Los cuatro pilares', intro: 'La programación orientada a objetos se apoya en <b>cuatro pilares</b>: encapsulación, herencia, polimorfismo y abstracción. En la primera lección vemos la encapsulación. En la segunda, herencia y polimorfismo. En la tercera, la abstracción, con interfaces y clases abstractas. Y en la cuarta, los principios SOLID, que no son un pilar: son una guía para usar bien los cuatro.', lessons: ['encapsulacion', 'herencia', 'interfaces'] },
+    { title: 'Principios SOLID', lessons: ['solid'] }
+  ],
   lessons: [
     {
       id: 'encapsulacion',
       title: 'Encapsulación e invariantes',
       body: `
-<p>La programación orientada a objetos se apoya en <b>cuatro pilares</b>: encapsulación, herencia, polimorfismo y abstracción. En esta lección vemos la encapsulación. En la segunda, herencia y polimorfismo. En la tercera, la abstracción, con interfaces y clases abstractas. Y en la cuarta, los principios SOLID, que no son un pilar: son una guía para usar bien los cuatro.</p>
 <p>Encapsular es <b>esconder el estado</b> de un objeto y exponer solo operaciones que mantengan sus reglas (invariantes). Un campo {{public}} deja que cualquier otra clase del programa le ponga un saldo negativo; un método {{withdraw()}} puede impedirlo.</p>
 <p><b>Ojo:</b> encapsular no es seguridad contra gente de afuera, como un usuario o un atacante. Son reglas que el propio código y el compilador hacen cumplir, para protegerte de errores de otras clases, de otros programadores o de vos mismo más adelante. Los datos sensibles se protegen con autenticación, permisos y validaciones en el servidor, no con {{private}}.</p>
 <ul>

@@ -69,9 +69,11 @@ main{padding:32px 0;min-width:0}
 .mhead h1{font-size:clamp(30px,4.4vw,46px);margin:8px 0 12px}
 .mhead p{color:var(--muted);max-width:70ch;margin:0}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.toc b{font-size:14px;align-self:center;margin-right:4px}
 .toc a{font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink)}
 section.lesson{margin:40px 0;padding-top:8px}
-section.lesson h2,section.block h2{font-size:28px;margin-bottom:12px}
+section.lesson h2,section.lesson h3.lt,section.block h2{font-size:28px;margin-bottom:12px}
+.group{margin-top:48px;border-left:4px solid var(--red);padding-left:16px}.group h2{font-size:34px}.group p{max-width:75ch;margin:12px 0 0}.group+section.lesson{margin-top:28px}.group+section.lesson>.body:first-child{margin-top:-12px}
 .lesson .body{max-width:75ch}
 .lesson .body li{margin:6px 0}
 code{font:0.9em "JetBrains Mono",ui-monospace,monospace;background:var(--code);padding:1px 5px;border-radius:4px}
