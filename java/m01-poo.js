@@ -10,6 +10,7 @@ COURSE.modules.push({
       id: 'encapsulacion',
       title: 'Encapsulación e invariantes',
       body: `
+<p>La programación orientada a objetos se apoya en <b>cuatro pilares</b>: encapsulación, herencia, polimorfismo y abstracción. En esta lección vemos la encapsulación. En la segunda, herencia y polimorfismo. En la tercera, la abstracción, con interfaces y clases abstractas. Y en la cuarta, los principios SOLID, que no son un pilar: son una guía para usar bien los cuatro.</p>
 <p>Encapsular es <b>esconder el estado</b> de un objeto y exponer solo operaciones que mantengan sus reglas (invariantes). Un campo {{public}} deja que cualquier otra clase del programa le ponga un saldo negativo; un método {{withdraw()}} puede impedirlo.</p>
 <p><b>Ojo:</b> encapsular no es seguridad contra gente de afuera, como un usuario o un atacante. Son reglas que el propio código y el compilador hacen cumplir, para protegerte de errores de otras clases, de otros programadores o de vos mismo más adelante. Los datos sensibles se protegen con autenticación, permisos y validaciones en el servidor, no con {{private}}.</p>
 <ul>
