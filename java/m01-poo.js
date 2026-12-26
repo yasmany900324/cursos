@@ -297,7 +297,7 @@ describe(a);`,
       e: 'Tiene tres motivos para cambiar (reglas fiscales, formato del PDF, persistencia). Lo correcto es separarlo en colaboradores con una responsabilidad cada uno.'
     },
     {
-      q: '{{Square extends Rectangle}} y {{Square.setWidth(5)}} cambia también el alto. Un método que recibe un {{Rectangle}}, hace {{setWidth(5)}} y {{setHeight(4)}} y espera área 20, obtiene 16. ¿Qué principio se rompe?',
+      q: '{{Square extends Rectangle}}, y en {{Square}} tanto {{setWidth}} como {{setHeight}} cambian los dos lados. Un método que recibe un {{Rectangle}}, hace {{setWidth(5)}} y {{setHeight(4)}} y espera área 20, obtiene 16. ¿Qué principio se rompe?',
       o: ['Open/Closed', 'Dependency Inversion', 'Liskov Substitution', 'Single Responsibility'],
       a: 2,
       e: 'La subclase no se puede usar en lugar de la clase padre sin cambiar el comportamiento esperado. Eso es una violación de Liskov.'
